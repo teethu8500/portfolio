@@ -1,0 +1,3 @@
+"use client";
+import {useEffect} from "react";
+export default function Reveal(){useEffect(()=>{if(!("IntersectionObserver" in window)||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const sections=document.querySelectorAll("main section:not(.hero)");const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:0.08});sections.forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add("reveal");observer.observe(el)}});return()=>{observer.disconnect();sections.forEach(el=>el.classList.remove("reveal","visible"))}},[]);return null}
